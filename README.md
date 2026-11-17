@@ -8,6 +8,17 @@ and produces understandable security reports with remediation guidance.
 > ⚠️ **Responsible use:** Only assess systems you own or have explicit authorization to test.
 > WebGuard blocks private/internal network targets by default and performs no exploitation.
 
+## Live deployment
+
+- **Frontend:** https://webguard-dragon-ki-llers.vercel.app
+- **Backend API:** https://webguard-production-873e.up.railway.app (health check: `/health`)
+
+## Maintenance status
+
+Actively maintained. Latest maintenance release **v1.0.1 (2026-11-17)** — see
+[CHANGELOG.md](CHANGELOG.md). Verified 2026-11-17: 30/30 backend tests and
+4/4 frontend tests pass, and the frontend production build succeeds.
+
 ## Quick start (local)
 
 ```bash

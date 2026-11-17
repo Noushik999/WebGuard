@@ -48,7 +48,7 @@ async def lifespan(app: FastAPI):
     worker_task.cancel()
 
 
-app = FastAPI(title="WebGuard", version="1.0.0", lifespan=lifespan,
+app = FastAPI(title="WebGuard", version="1.0.1", lifespan=lifespan,
               docs_url="/api/docs", redoc_url=None)
 
 
