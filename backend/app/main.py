@@ -48,7 +48,7 @@ async def lifespan(app: FastAPI):
     worker_task.cancel()
 
 
-app = FastAPI(title="WebGuard", version="1.0.1", lifespan=lifespan,
+app = FastAPI(title="WebGuard", version="1.0.2", lifespan=lifespan,
               docs_url="/api/docs", redoc_url=None)
 
 
@@ -84,7 +84,7 @@ async def unhandled(request: Request, exc: Exception):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "service": "webguard", "version": "1.0.0"}
+    return {"ok": True, "service": "webguard", "version": "1.0.2"}
 
 
 app.include_router(auth.router)
