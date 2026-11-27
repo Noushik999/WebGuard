@@ -2,6 +2,33 @@
 
 All notable changes to WebGuard are documented here.
 
+## [1.0.3] — 2026-11-27
+
+Maintenance release — stale references only; no behaviour change to scans
+or scoring.
+
+### Fixed
+
+- README "Maintenance status" still said v1.0.1 (2026-11-17) after the
+  v1.0.2 release; it now reports v1.0.3 with today's verification.
+- `frontend/src/api.ts` still described the split deployment as "Vercel
+  frontend talking to a Render backend"; production is Railway, and the
+  comment now says so (Render references elsewhere were removed in v1.0.1).
+- `frontend/package-lock.json` still carried the root package version
+  `"1.0.0"` although `package.json` moved to 1.0.1 and then 1.0.2; it now
+  matches `package.json` at 1.0.3.
+- Bumped the version to 1.0.3 in the backend (`FastAPI(version=...)` and
+  `/api/health`) and the frontend (`package.json`, `package-lock.json`).
+
+### Verified
+
+- Backend: 30/30 tests pass (`pytest tests/ -q`).
+- Frontend: 4/4 tests pass (`npm test`) and the production build succeeds
+  (`npm run build`).
+- `pip-audit` on `backend/requirements.txt` reports no known
+  vulnerabilities. (`npm audit` could not run again this cycle — the
+  registry audit endpoint returned 403 `policy_denied`, same as 22 Nov.)
+
 ## [1.0.2] — 2026-11-22
 
 Maintenance release — dependency security fix; no behaviour change to scans
