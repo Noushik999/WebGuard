@@ -2,6 +2,31 @@
 
 All notable changes to WebGuard are documented here.
 
+## [1.0.4] — 2026-12-02
+
+Maintenance release — test-suite hygiene only; no behaviour change to scans
+or scoring.
+
+### Fixed
+
+- Backend tests emitted a `StarletteDeprecationWarning` on every run:
+  Starlette 1.x `TestClient` deprecates `httpx` as its transport ("install
+  `httpx2` instead"). Added `httpx2>=2.0` to the test dependencies in
+  `backend/requirements.txt`; the suite is now warning-free. Runtime code
+  still uses `httpx` (scanner HTTP client, AI analyst) — unchanged.
+- Bumped the version to 1.0.4 in the backend (`FastAPI(version=...)` and
+  `/api/health`) and the frontend (`package.json`, `package-lock.json`).
+
+### Verified
+
+- Backend: 30/30 tests pass (`pytest tests/ -q`), with no warnings.
+- Frontend: 4/4 tests pass (`npm test`) and the production build succeeds
+  (`npm run build`).
+- `pip-audit` on `backend/requirements.txt` reports no known
+  vulnerabilities. (`npm audit` could not run again this cycle — the
+  registry audit endpoint returned 403 `policy_denied`, same as 22 and
+  27 Nov.)
+
 ## [1.0.3] — 2026-11-27
 
 Maintenance release — stale references only; no behaviour change to scans

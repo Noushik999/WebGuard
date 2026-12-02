@@ -14,3 +14,7 @@ python-multipart>=0.0.9
 # test
 pytest>=8.0
 pytest-asyncio>=0.23
+# Starlette 1.x TestClient deprecates httpx as its transport and warns
+# "install httpx2 instead"; httpx2 keeps the test suite warning-free.
+# (Runtime code still uses httpx — see scanner/http_client.py.)
+httpx2>=2.0
