@@ -2,6 +2,33 @@
 
 All notable changes to WebGuard are documented here.
 
+## [1.0.5] — 2026-12-07
+
+Maintenance release — dependency audit fixes only; no behaviour change to
+scans or scoring.
+
+### Fixed
+
+- `pip-audit` flagged 4 known vulnerabilities in 2 transitive dependencies:
+  `certifi` 2026.7.22 (PYSEC-2026-4320) and `opentelemetry-api` 1.45.0
+  (CVE-2026-114603, CVE-2026-126360). Added floors to
+  `backend/requirements.txt`: `certifi>=2026.10.18` and
+  `opentelemetry-api>=1.45.2,<1.46`. The `<1.46` cap is deliberate: 1.46.0
+  deprecates `opentelemetry._logs`, which FastAPI's telemetry import still
+  uses, so 1.46.x makes the test suite emit a `DeprecationWarning`.
+- Bumped the version to 1.0.5 in the backend (`FastAPI(version=...)` and
+  `/api/health`), the frontend (`package.json`, `package-lock.json`), and
+  the README maintenance status.
+
+### Verified
+
+- Backend: 30/30 tests pass (`pytest tests/ -q`), warning-free, run twice.
+- Frontend: 4/4 tests pass (`npm test`) and the production build succeeds
+  (`npm run build`).
+- `pip-audit` reports no known vulnerabilities. (`npm audit` could not run
+  again this cycle — the registry audit endpoint returned 403
+  `policy_denied`, same as 22 and 27 Nov and 2 Dec.)
+
 ## [1.0.4] — 2026-12-02
 
 Maintenance release — test-suite hygiene only; no behaviour change to scans
