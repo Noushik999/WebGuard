@@ -11,12 +11,12 @@ and produces understandable security reports with remediation guidance.
 ## Live deployment
 
 - **Frontend:** https://webguard-dragon-ki-llers.vercel.app
-- **Backend API:** https://webguard-production-873e.up.railway.app (health check: `/health`)
+- **Backend API:** https://webguard-production-873e.up.railway.app (health check: `/api/health`)
 
 ## Maintenance status
 
-Actively maintained. Latest maintenance release **v1.0.5 (2026-12-07)** — see
-[CHANGELOG.md](CHANGELOG.md). Verified 2026-12-07: 30/30 backend tests and
+Actively maintained. Latest maintenance release **v1.0.6 (2026-12-12)** — see
+[CHANGELOG.md](CHANGELOG.md). Verified 2026-12-12: 30/30 backend tests and
 4/4 frontend tests pass, and the frontend production build succeeds.
 
 ## Quick start (local)
@@ -63,11 +63,9 @@ webguard/
 │   └── reports/        # HTML report generator
 ├── frontend/           # React + TypeScript + Vite dashboard
 ├── demo/
-│   ├── vuln-target/    # Intentionally vulnerable LOCAL lab app (for safe demos)
-│   └── sample-report/  # Polished example report (simulated data, marked DEMO)
+│   └── vuln-target/    # Intentionally vulnerable LOCAL lab app (for safe demos)
 ├── tests/              # backend + scanner tests
 ├── docker/             # Dockerfiles + compose for docker-capable hosts
-├── docs/               # Detailed documentation
 ├── .github/workflows/  # CI
 ├── ARCHITECTURE.md
 ├── SECURITY.md

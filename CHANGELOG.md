@@ -2,6 +2,32 @@
 
 All notable changes to WebGuard are documented here.
 
+## [1.0.6] — 2026-12-12
+
+Maintenance release — stale README references only; no behaviour change to
+scans or scoring.
+
+### Fixed
+
+- README gave the backend health check as `/health`; the actual route is
+  `/api/health` (as API.md already said), so the documented URL 404s.
+- README repository layout listed `demo/sample-report/` and a `docs/`
+  directory of detailed documentation; neither exists in the tracked repo
+  (`demo/` contains only `vuln-target/`). Layout now matches the tree.
+- Bumped the version to 1.0.6 in the backend (`FastAPI(version=...)` and
+  `/api/health`), the frontend (`package.json`, `package-lock.json`), and
+  the README maintenance status.
+
+### Verified
+
+- Backend: 30/30 tests pass (`pytest tests/ -q`), warning-free.
+- Frontend: 4/4 tests pass (`npm test`) and the production build succeeds
+  (`npm run build`).
+- `pip-audit` on `backend/requirements.txt` reports no known
+  vulnerabilities. (`npm audit` could not run again this cycle — the
+  registry audit endpoint returned 403 `policy_denied`, same as every
+  cycle since 22 Nov.)
+
 ## [1.0.5] — 2026-12-07
 
 Maintenance release — dependency audit fixes only; no behaviour change to
