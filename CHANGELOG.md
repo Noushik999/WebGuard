@@ -2,6 +2,30 @@
 
 All notable changes to WebGuard are documented here.
 
+## [1.0.7] — 2026-12-17
+
+Maintenance release — repository hygiene only; no behaviour change to
+scans or scoring. Final run of the one-month maintenance cadence.
+
+### Fixed
+
+- `frontend/tsconfig.tsbuildinfo` was tracked in git even though
+  `.gitignore` already lists `*.tsbuildinfo`, so every production build
+  (`tsc -b`) left the working tree dirty. Untracked it
+  (`git rm --cached`); the file is regenerated locally and now ignored.
+- Bumped the version to 1.0.7 in the backend (`FastAPI(version=...)` and
+  `/api/health`), the frontend (`package.json`, `package-lock.json`), and
+  the README maintenance status.
+
+### Verified
+
+- Backend: 30/30 tests pass (`pytest tests/ -q`), warning-free.
+- Frontend: 4/4 tests pass (`npm test`) and the production build succeeds
+  (`npm run build`); after the fix the build no longer dirties the tree.
+- `pip-audit` reports no known vulnerabilities. (`npm audit` could not run
+  again this cycle — the registry audit endpoint returned 403
+  `policy_denied`, same as every cycle since 22 Nov.)
+
 ## [1.0.6] — 2026-12-12
 
 Maintenance release — stale README references only; no behaviour change to

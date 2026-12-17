@@ -15,8 +15,8 @@ and produces understandable security reports with remediation guidance.
 
 ## Maintenance status
 
-Actively maintained. Latest maintenance release **v1.0.6 (2026-12-12)** — see
-[CHANGELOG.md](CHANGELOG.md). Verified 2026-12-12: 30/30 backend tests and
+Actively maintained. Latest maintenance release **v1.0.7 (2026-12-17)** — see
+[CHANGELOG.md](CHANGELOG.md). Verified 2026-12-17: 30/30 backend tests and
 4/4 frontend tests pass, and the frontend production build succeeds.
 
 ## Quick start (local)
